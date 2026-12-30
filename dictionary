@@ -1,0 +1,33 @@
+dictionary={}
+
+while True:
+  print("Welcome to the mini dictionary app!")
+  print("choose an option!")
+  print("1.add/update a word!")
+  print("2.view the definitions!")
+  print("3.delete a word!")
+  print("4.exit")
+  
+  choice=input("choose between option 1 to 4 !")
+
+  if choice== "1":
+    word=input("enter the word").strip()
+    definition=input("enter the definition").strip()
+    dictionary[word]=definition
+    print("word '{}' updated succesfully!".format(word))
+
+  elif choice=="2":
+    for i in dictionary:
+      print("{}: {} ".format(i,dictionary[i]))
+
+  elif choice=="3":
+    word=input("choose a word to delete").strip()
+    if word in dictionary:
+      del dictionary [word]
+      print("the word '{}' has been deleted".format(word))
+    else: 
+      print("this word does not exist!")
+
+  elif choice=="4":
+    print("Goodbye!")
+    break
